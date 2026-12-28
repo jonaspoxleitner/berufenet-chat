@@ -1,0 +1,6 @@
+/berufenet/
+.DS_Store
+.env
+dist/
+.cache/
+node_modules/
