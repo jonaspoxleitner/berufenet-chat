@@ -10,20 +10,21 @@ import {
   type TUI,
   type TuiInputListener,
 } from "@earendil-works/pi-tui";
-import type { ChatAgent, ChatAgentHandlers } from "../src/agent.js";
-import { loadIndex, type BerufenetIndex } from "../src/berufenet/index.js";
-import { Footer } from "../src/cli/footer.js";
-import { startRepl } from "../src/cli/repl.js";
-import { createChatTheme } from "../src/cli/theme.js";
-import { AssistantMessage, Transcript } from "../src/cli/transcript.js";
+import type { ChatAgent, ChatAgentHandlers } from "../src/core/agent.js";
+import { loadIndex, type BerufenetIndex } from "../src/core/berufenet/index.js";
+import type { UiLanguage } from "../src/core/config.js";
+import { catalogs, t } from "../src/core/i18n.js";
+import { Footer } from "../src/tui/footer.js";
+import { tuiT } from "../src/tui/i18n.js";
+import { startRepl } from "../src/tui/repl.js";
+import { createChatTheme } from "../src/tui/theme.js";
+import { AssistantMessage, Transcript } from "../src/tui/transcript.js";
 import {
   ChatTui,
   createAutocompleteProvider,
   createSlashCommands,
   type ChatTuiAgent,
-} from "../src/cli/tui-app.js";
-import type { UiLanguage } from "../src/config.js";
-import { catalogs, t } from "../src/i18n.js";
+} from "../src/tui/tui-app.js";
 
 const PFLEGE_MARKDOWN = `# Pflegefachmann/Pflegefachfrau
 
@@ -260,7 +261,7 @@ test("footer shows only the hint text without the language line or model name", 
   assert.equal("footerLanguage" in catalogs.en, false);
 
   for (const language of ["de", "en"] as const satisfies readonly UiLanguage[]) {
-    const hint = t(language, "footerHint");
+    const hint = tuiT(language, "footerHint");
     const footer = new Footer({ hint, theme: createChatTheme() });
     for (const width of [40, 120]) {
       const lines = footer.render(width);
@@ -431,7 +432,7 @@ test("transcript shows a blank line after the injected hint at startup and after
         uiLanguage: language,
         tui: stub as unknown as TUI,
       });
-      const hint = `${t(language, "autocompleteHint")} · ${t(language, "editorHint")}`;
+      const hint = `${tuiT(language, "autocompleteHint")} · ${tuiT(language, "editorHint")}`;
 
       try {
         for (const width of [40, 120]) {
@@ -515,11 +516,11 @@ test("tool calls during streaming are not rendered and assistant text stays orde
       const duringToolText = renderedText(app.transcript.render(80));
       assert.ok(!duringToolText.includes("search_jobs"));
       assert.ok(!duringToolText.includes("pflege"));
-      assert.ok(duringToolText.includes(t("en", "loading")));
+      assert.ok(duringToolText.includes(tuiT("en", "loading")));
 
       agent.emitText("Nach dem Werkzeug.");
       const afterText = renderedText(app.transcript.render(80));
-      assert.ok(!afterText.includes(t("en", "loading")));
+      assert.ok(!afterText.includes(tuiT("en", "loading")));
 
       agent.finish();
       await submit;
@@ -599,7 +600,7 @@ test("loader shows before text, after tool calls, and hides when the response en
         uiLanguage: language,
         tui: stub as unknown as TUI,
       });
-      const loading = t(language, "loading");
+      const loading = tuiT(language, "loading");
 
       try {
         const submit = app.handleSubmit("Frage");

@@ -5,11 +5,6 @@ const de = {
     "Guten Tag! Ich helfe Ihnen gern bei der Berufssuche. " +
     "Sagen Sie mir einfach, was Sie beruflich suchen oder erreichen möchten – " +
     "ich schlage Ihnen passende Berufe vor.",
-  bannerHint: "Tippe /help für eine Übersicht der Befehle.",
-  autocompleteHint: "Tippe / für Befehle",
-  editorHint: "Enter sendet · Umschalt+Enter fügt eine neue Zeile ein",
-  footerHint: "Enter senden · Umschalt+Enter neue Zeile",
-  loading: "Antwort wird geladen …",
   commandHelpDescription: "Diese Hilfe anzeigen",
   commandNewDescription: "Neuen Chat starten",
   commandFacetsDescription: "Berufstypen und Berufsgruppen mit Anzahlen anzeigen",
@@ -18,8 +13,6 @@ const de = {
   commandJobDescription: "Berufsdetails direkt anzeigen",
   commandJobArgumentHint: "<ID> [Abschnitt]",
   commandQuitDescription: "Chat beenden",
-  prompt: "Du> ",
-  exitMessage: "Auf Wiedersehen!",
   unknownCommand: "Unbekannter Befehl: {command}. Tippe /help für eine Übersicht.",
   helpTitle: "Verfügbare Befehle:",
   helpHelp: "/help – diese Hilfe anzeigen",
@@ -58,11 +51,6 @@ const en: Record<MessageKey, string> = {
     "Hello! I'm happy to help you find a suitable occupation. " +
     "Just tell me what you're looking for or what you'd like to achieve – " +
     "I'll suggest suitable occupations.",
-  bannerHint: "Type /help for an overview of commands.",
-  autocompleteHint: "Type / for commands",
-  editorHint: "Enter sends · Shift+Enter adds a new line",
-  footerHint: "Enter send · Shift+Enter new line",
-  loading: "Waiting for response…",
   commandHelpDescription: "Show this help",
   commandNewDescription: "Start a new chat",
   commandFacetsDescription: "List job types and occupational groups with counts",
@@ -71,8 +59,6 @@ const en: Record<MessageKey, string> = {
   commandJobDescription: "Show occupation details directly",
   commandJobArgumentHint: "<ID> [section]",
   commandQuitDescription: "Quit the chat",
-  prompt: "You> ",
-  exitMessage: "Goodbye!",
   unknownCommand: "Unknown command: {command}. Type /help for an overview.",
   helpTitle: "Available commands:",
   helpHelp: "/help – show this help",

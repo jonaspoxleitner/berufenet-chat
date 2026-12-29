@@ -1,7 +1,7 @@
-import type { BerufenetIndex } from "../berufenet/index.js";
-import { getJob, listFacets, searchJobs, toJobUrl } from "../berufenet/search.js";
-import type { UiLanguage } from "../config.js";
-import { t } from "../i18n.js";
+import type { BerufenetIndex } from "./berufenet/index.js";
+import { getJob, listFacets, searchJobs, toJobUrl } from "./berufenet/search.js";
+import type { UiLanguage } from "./config.js";
+import { t } from "./i18n.js";
 
 export const EXIT_SENTINEL = Symbol("exit");
 export type CommandResult = string[] | typeof EXIT_SENTINEL;

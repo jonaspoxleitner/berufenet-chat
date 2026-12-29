@@ -10,13 +10,14 @@ import {
   type Terminal,
   type TUI,
 } from "@earendil-works/pi-tui";
-import type { ChatAgent } from "../agent.js";
-import type { BerufenetIndex } from "../berufenet/index.js";
-import type { UiLanguage } from "../config.js";
-import { t } from "../i18n.js";
-import { EXIT_SENTINEL, handleCommand, parseCommand, type SlashCommand } from "./commands.js";
+import type { ChatAgent } from "../core/agent.js";
+import type { BerufenetIndex } from "../core/berufenet/index.js";
+import { EXIT_SENTINEL, handleCommand, parseCommand, type SlashCommand } from "../core/commands.js";
+import type { UiLanguage } from "../core/config.js";
+import { formatApiError } from "../core/format.js";
+import { t } from "../core/i18n.js";
 import { Footer } from "./footer.js";
-import { formatApiError } from "./format.js";
+import { tuiT } from "./i18n.js";
 import { createChatTheme, type ChatTheme } from "./theme.js";
 import { Transcript } from "./transcript.js";
 
@@ -97,7 +98,7 @@ export class ChatTui {
       },
     });
     this.footer = new Footer({
-      hint: t(this.uiLanguage, "footerHint"),
+      hint: tuiT(this.uiLanguage, "footerHint"),
       theme: this.theme,
     });
     this.editor = new Editor(this.tui, this.theme.editor, { paddingX: 1, autocompleteMaxVisible: 6 });
@@ -128,7 +129,7 @@ export class ChatTui {
     this.transcript.appendAssistantText(this.openingMessage);
     this.transcript.finishAssistantMessage();
     this.transcript.addSystemLine(
-      `${t(this.uiLanguage, "autocompleteHint")} · ${t(this.uiLanguage, "editorHint")}`,
+      `${tuiT(this.uiLanguage, "autocompleteHint")} · ${tuiT(this.uiLanguage, "editorHint")}`,
       "dim",
     );
     this.transcript.addSpacer();
@@ -245,7 +246,7 @@ export class ChatTui {
       this.tui,
       (text) => this.theme.accent(text),
       (text) => this.theme.dim(text),
-      t(this.uiLanguage, "loading"),
+      tuiT(this.uiLanguage, "loading"),
     );
     this.loader = loader;
     this.transcript.showLoading(loader);

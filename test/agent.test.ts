@@ -17,12 +17,12 @@ import {
   type TranscriptContext,
 } from "@earendil-works/pi-ai";
 import { compile } from "@earendil-works/pi-schema";
-import { ChatAgent, type ToolCallStart } from "../src/agent.js";
-import { loadIndex, type BerufenetIndex } from "../src/berufenet/index.js";
-import { ConfigError, type AppConfig } from "../src/config.js";
-import { buildSystemPrompt } from "../src/prompt.js";
-import { createChatProvider } from "../src/provider.js";
-import { createTools } from "../src/tools.js";
+import { ChatAgent, type ToolCallStart } from "../src/core/agent.js";
+import { loadIndex, type BerufenetIndex } from "../src/core/berufenet/index.js";
+import { ConfigError, type AppConfig } from "../src/core/config.js";
+import { buildSystemPrompt } from "../src/core/prompt.js";
+import { createChatProvider } from "../src/core/provider.js";
+import { createTools } from "../src/core/tools.js";
 
 const PFLEGE_MARKDOWN = `# Pflegefachmann/Pflegefachfrau
 

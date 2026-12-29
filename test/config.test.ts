@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ConfigError, loadConfig } from "../src/config.js";
+import { ConfigError, loadConfig } from "../src/core/config.js";
 
 const BASE_ENV = {
   OPENAI_BASE_URL: "http://localhost:1234/v1",

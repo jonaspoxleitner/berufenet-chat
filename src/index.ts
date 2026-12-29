@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-import { ChatAgent } from "./agent.js";
-import { loadIndex } from "./berufenet/index.js";
-import { formatErrorMessage } from "./cli/format.js";
-import { startRepl } from "./cli/repl.js";
-import { startChatTui } from "./cli/tui-app.js";
-import { ConfigError, loadConfig, type UiLanguage } from "./config.js";
-import { t } from "./i18n.js";
-import { buildSystemPrompt } from "./prompt.js";
-import { createChatProvider } from "./provider.js";
-import { createTools } from "./tools.js";
+import { ChatAgent } from "./core/agent.js";
+import { loadIndex } from "./core/berufenet/index.js";
+import { ConfigError, loadConfig, type UiLanguage } from "./core/config.js";
+import { formatErrorMessage } from "./core/format.js";
+import { t } from "./core/i18n.js";
+import { buildSystemPrompt } from "./core/prompt.js";
+import { createChatProvider } from "./core/provider.js";
+import { createTools } from "./core/tools.js";
+import { startRepl } from "./tui/repl.js";
+import { startChatTui } from "./tui/tui-app.js";
 
 function fallbackLanguage(env: NodeJS.ProcessEnv): UiLanguage {
   return env.UI_LANGUAGE?.trim().toLowerCase() === "en" ? "en" : "de";

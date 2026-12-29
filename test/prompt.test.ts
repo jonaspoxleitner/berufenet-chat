@@ -3,9 +3,9 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { loadIndex, type BerufenetIndex } from "../src/berufenet/index.js";
-import { listFacets } from "../src/berufenet/search.js";
-import { buildSystemPrompt } from "../src/prompt.js";
+import { loadIndex, type BerufenetIndex } from "../src/core/berufenet/index.js";
+import { listFacets } from "../src/core/berufenet/search.js";
+import { buildSystemPrompt } from "../src/core/prompt.js";
 
 const MAX_PROMPT_LENGTH = 4000;
 const REALISTIC_BERUFSTYP_COUNT = 23;

@@ -1,10 +1,11 @@
 import { createInterface } from "node:readline/promises";
-import type { ChatAgent } from "../agent.js";
-import type { BerufenetIndex } from "../berufenet/index.js";
-import type { UiLanguage } from "../config.js";
-import { t } from "../i18n.js";
-import { EXIT_SENTINEL, handleCommand, parseCommand } from "./commands.js";
-import { formatApiError } from "./format.js";
+import type { ChatAgent } from "../core/agent.js";
+import type { BerufenetIndex } from "../core/berufenet/index.js";
+import { EXIT_SENTINEL, handleCommand, parseCommand } from "../core/commands.js";
+import type { UiLanguage } from "../core/config.js";
+import { formatApiError } from "../core/format.js";
+import { t } from "../core/i18n.js";
+import { tuiT } from "./i18n.js";
 
 export interface ReplOptions {
   agent: ChatAgent;
@@ -37,7 +38,7 @@ async function sendUserMessage(
     if (!isTerminal || loadingVisible) {
       return;
     }
-    output.write(`\r\x1b[2K${t(language, "loading")}`);
+    output.write(`\r\x1b[2K${tuiT(language, "loading")}`);
     loadingVisible = true;
   };
   const hideLoading = (): void => {
@@ -119,7 +120,7 @@ export async function startRepl(options: ReplOptions): Promise<void> {
   };
 
   writeLine(openingMessage);
-  writeLine(t(language, "bannerHint"));
+  writeLine(tuiT(language, "bannerHint"));
 
   const dependencies = {
     index,
@@ -129,7 +130,7 @@ export async function startRepl(options: ReplOptions): Promise<void> {
 
   try {
     while (!exitRequested) {
-      output.write(t(language, "prompt"));
+      output.write(tuiT(language, "prompt"));
       state.lineOpen = true;
       const outcome = await Promise.race([
         lines.next().then((result) =>
@@ -174,7 +175,7 @@ export async function startRepl(options: ReplOptions): Promise<void> {
       output.write("\n");
       state.lineOpen = false;
     }
-    writeLine(t(language, "exitMessage"));
+    writeLine(tuiT(language, "exitMessage"));
     rl.close();
   }
 }

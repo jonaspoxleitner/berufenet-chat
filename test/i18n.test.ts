@@ -1,42 +1,79 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { catalogs, t, type MessageKey } from "../src/i18n.js";
+import { catalogs, t, type MessageKey } from "../src/core/i18n.js";
+import { tuiCatalogs, tuiT, type TuiMessageKey } from "../src/tui/i18n.js";
 
-const deKeys = Object.keys(catalogs.de).sort();
-const enKeys = Object.keys(catalogs.en).sort();
 const PLACEHOLDER_PATTERN = /\{(\w+)\}/g;
+const TUI_ONLY_KEYS = [
+  "autocompleteHint",
+  "bannerHint",
+  "editorHint",
+  "exitMessage",
+  "footerHint",
+  "loading",
+  "prompt",
+];
+
+interface CatalogPair {
+  name: string;
+  de: Record<string, string>;
+  en: Record<string, string>;
+}
+
+const pairs: CatalogPair[] = [
+  { name: "core", de: catalogs.de, en: catalogs.en },
+  { name: "tui", de: tuiCatalogs.de, en: tuiCatalogs.en },
+];
 
 function placeholders(template: string): string[] {
   return [...template.matchAll(PLACEHOLDER_PATTERN)].map((match) => match[1]).sort();
 }
 
 test("de and en catalogs have identical key sets and non-empty values", () => {
-  assert.deepEqual(enKeys, deKeys);
+  for (const pair of pairs) {
+    assert.deepEqual(Object.keys(pair.en).sort(), Object.keys(pair.de).sort(), `${pair.name} keys differ`);
 
-  for (const language of ["de", "en"] as const) {
-    for (const key of Object.keys(catalogs[language])) {
-      const value = catalogs[language][key as MessageKey];
-      assert.equal(typeof value, "string");
-      assert.ok(value.trim().length > 0, `${language}.${key} must not be empty`);
+    for (const language of ["de", "en"] as const) {
+      for (const [key, value] of Object.entries(pair[language])) {
+        assert.equal(typeof value, "string");
+        assert.ok(value.trim().length > 0, `${pair.name}.${language}.${key} must not be empty`);
+      }
     }
   }
 });
 
-test("de and en entries use matching placeholders", () => {
-  for (const key of deKeys as MessageKey[]) {
-    assert.deepEqual(
-      placeholders(catalogs.en[key]),
-      placeholders(catalogs.de[key]),
-      `placeholders differ for ${key}`,
-    );
+test("core catalog has no TUI-only keys and tui catalog has exactly the seven TUI-only keys", () => {
+  const tuiKeys = Object.keys(tuiCatalogs.de).sort();
+  assert.deepEqual(tuiKeys, TUI_ONLY_KEYS);
+
+  for (const key of TUI_ONLY_KEYS) {
+    assert.equal(key in catalogs.de, false, `core de catalog must not contain ${key}`);
+    assert.equal(key in catalogs.en, false, `core en catalog must not contain ${key}`);
   }
 });
 
-test("t defaults to German when uiLanguage is omitted", () => {
-  const key: MessageKey = "exitMessage";
-  assert.equal(t(undefined, key), catalogs.de[key]);
-  assert.notEqual(catalogs.de[key], catalogs.en[key]);
-  assert.equal(t("en", key), catalogs.en[key]);
+test("de and en entries use matching placeholders", () => {
+  for (const pair of pairs) {
+    for (const key of Object.keys(pair.de)) {
+      assert.deepEqual(
+        placeholders(pair.en[key]),
+        placeholders(pair.de[key]),
+        `${pair.name} placeholders differ for ${key}`,
+      );
+    }
+  }
+});
+
+test("t and tuiT default to German when uiLanguage is omitted", () => {
+  const sharedKey: MessageKey = "historyCleared";
+  assert.equal(t(undefined, sharedKey), catalogs.de[sharedKey]);
+  assert.notEqual(catalogs.de[sharedKey], catalogs.en[sharedKey]);
+  assert.equal(t("en", sharedKey), catalogs.en[sharedKey]);
+
+  const tuiKey: TuiMessageKey = "exitMessage";
+  assert.equal(tuiT(undefined, tuiKey), tuiCatalogs.de[tuiKey]);
+  assert.notEqual(tuiCatalogs.de[tuiKey], tuiCatalogs.en[tuiKey]);
+  assert.equal(tuiT("en", tuiKey), tuiCatalogs.en[tuiKey]);
 });
 
 test("t renders parameterized messages", () => {
@@ -48,4 +85,14 @@ test("t renders parameterized messages", () => {
   const heading = t("de", "searchHeading", { query: "pflege" });
   assert.ok(heading.includes("pflege"));
   assert.ok(!heading.includes("{query}"));
+});
+
+test("tuiT renders every TUI message without leftover placeholders", () => {
+  for (const language of ["de", "en"] as const) {
+    for (const key of TUI_ONLY_KEYS as TuiMessageKey[]) {
+      const rendered = tuiT(language, key, { unused: "value" });
+      assert.equal(rendered, tuiCatalogs[language][key]);
+      assert.ok(!/\{\w+\}/.test(rendered), `${language}.${key} contains an unresolved placeholder`);
+    }
+  }
 });

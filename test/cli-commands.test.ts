@@ -3,10 +3,10 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { loadIndex, type BerufenetIndex } from "../src/berufenet/index.js";
-import { EXIT_SENTINEL, handleCommand, parseCommand, type CommandDependencies } from "../src/cli/commands.js";
-import type { UiLanguage } from "../src/config.js";
-import { t } from "../src/i18n.js";
+import { loadIndex, type BerufenetIndex } from "../src/core/berufenet/index.js";
+import { EXIT_SENTINEL, handleCommand, parseCommand, type CommandDependencies } from "../src/core/commands.js";
+import type { UiLanguage } from "../src/core/config.js";
+import { t } from "../src/core/i18n.js";
 
 const PFLEGE_MARKDOWN = `# Pflegefachmann/Pflegefachfrau
 

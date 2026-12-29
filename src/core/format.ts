@@ -1,5 +1,5 @@
-import type { UiLanguage } from "../config.js";
-import { t } from "../i18n.js";
+import type { UiLanguage } from "./config.js";
+import { t } from "./i18n.js";
 
 export function formatErrorMessage(error: unknown): string {
   if (error instanceof Error && error.message) {

@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { PassThrough, Writable } from "node:stream";
 import test from "node:test";
-import type { ChatAgent, ChatAgentHandlers } from "../src/agent.js";
-import type { BerufenetIndex } from "../src/berufenet/index.js";
-import { startRepl } from "../src/cli/repl.js";
-import { t } from "../src/i18n.js";
+import type { ChatAgent, ChatAgentHandlers } from "../src/core/agent.js";
+import type { BerufenetIndex } from "../src/core/berufenet/index.js";
+import { tuiT } from "../src/tui/i18n.js";
+import { startRepl } from "../src/tui/repl.js";
 
 type ReplScript = (handlers: ChatAgentHandlers) => void;
 
@@ -57,7 +57,7 @@ test("readline REPL separates text segments around a tool call with a blank line
   assert.ok(printed.includes("Erster Teil.\n\nZweiter Teil.\n"));
   assert.ok(!printed.includes("search_jobs"));
   assert.ok(!printed.includes("pflege"));
-  assert.ok(!printed.includes(t("en", "loading")));
+  assert.ok(!printed.includes(tuiT("en", "loading")));
 });
 
 test("readline REPL emits no leading blank line when a tool call comes before any text", async () => {
@@ -74,11 +74,11 @@ test("readline REPL emits no leading blank line when a tool call comes before an
   assert.equal(beforeText.endsWith("\n\n"), false);
   assert.ok(!printed.includes("search_jobs"));
   assert.ok(!printed.includes("pflege"));
-  assert.ok(!printed.includes(t("en", "loading")));
+  assert.ok(!printed.includes(tuiT("en", "loading")));
 });
 
 test("TTY REPL shows the loading line before text and again after a tool call", async () => {
-  const loading = t("en", "loading");
+  const loading = tuiT("en", "loading");
   const clearLine = "\r\x1b[2K";
   const agent = new ScriptedReplAgent((handlers) => {
     handlers.onToolCall?.({ toolCallId: "call-1", toolName: "search_jobs", args: { query: "pflege" } });
@@ -106,7 +106,7 @@ test("TTY REPL shows the loading line before text and again after a tool call", 
 });
 
 test("TTY REPL erases the loading line when a response ends without text", async () => {
-  const loading = t("en", "loading");
+  const loading = tuiT("en", "loading");
   const clearLine = "\r\x1b[2K";
   const agent = new ScriptedReplAgent(() => undefined);
 
@@ -114,11 +114,11 @@ test("TTY REPL erases the loading line when a response ends without text", async
 
   assert.equal(printed.split(loading).length - 1, 1);
   assert.ok(printed.includes(`${clearLine}${loading}${clearLine}`));
-  assert.ok(printed.includes("Goodbye!"));
+  assert.ok(printed.includes(tuiT("en", "exitMessage")));
 });
 
 test("TTY REPL erases the loading line before printing an API error", async () => {
-  const loading = t("en", "loading");
+  const loading = tuiT("en", "loading");
   const clearLine = "\r\x1b[2K";
   const agent = new ScriptedReplAgent(() => {
     throw new Error("boom");

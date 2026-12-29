@@ -70,14 +70,16 @@ The system prompt is generated from the index at startup and injects the total o
 
 ## Architecture
 
+The source is split into UI-agnostic core logic in `src/core/`, terminal UI in `src/tui/`, and a single composition root and CLI entry point in `src/index.ts`. `src/core/` does not import from `src/tui/` or `@earendil-works/pi-tui`.
+
 - TypeScript (ESM, strict) on Node.js 24
-- `@earendil-works/pi-agent-core` – `Agent` loop with tool execution and streaming events, wrapped by `src/agent.ts`
-- `@earendil-works/pi-ai` – custom OpenAI-compatible provider and model built from the `.env` config (`src/provider.ts`)
-- `@earendil-works/pi-tui` – full-screen TUI components (`src/cli/tui-app.ts`, `transcript.ts`, `footer.ts`, `theme.ts`)
+- `@earendil-works/pi-agent-core` – `Agent` loop with tool execution and streaming events, wrapped by `src/core/agent.ts`
+- `@earendil-works/pi-ai` – custom OpenAI-compatible provider and model built from the `.env` config (`src/core/provider.ts`)
+- `@earendil-works/pi-tui` – full-screen TUI components (`src/tui/tui-app.ts`, `transcript.ts`, `footer.ts`, `theme.ts`)
 - `@earendil-works/pi-schema` – tool argument validation
 - `dotenv` – `.env` loading
 
-The data layer lives in `src/berufenet/`: `parse.ts` parses BERUFENET Markdown files, `index.ts` builds and caches the index with facet counts (invalidated by file count, max mtime, and total size), and `search.ts` implements a German-aware tokenizer (umlauts and ß normalized), BM25 ranking with title boosting, snippet extraction, filtering, and lookup. The readline fallback lives in `src/cli/repl.ts`, slash-command handling in `src/cli/commands.ts`, and all user-visible strings are in the `de`/`en` catalogs in `src/i18n.ts`.
+The data layer lives in `src/core/berufenet/`: `parse.ts` parses BERUFENET Markdown files, `index.ts` builds and caches the index with facet counts (invalidated by file count, max mtime, and total size), and `search.ts` implements a German-aware tokenizer (umlauts and ß normalized), BM25 ranking with title boosting, snippet extraction, filtering, and lookup. Shared application logic lives in `src/core/`: configuration in `config.ts`, the system prompt in `prompt.ts`, the tool definitions in `tools.ts`, slash-command handling in `commands.ts`, and error formatting in `format.ts`. Terminal frontends live in `src/tui/`: the full-screen TUI in `tui-app.ts` and the readline fallback in `repl.ts`. User-visible strings are split between shared `de`/`en` catalogs in `src/core/i18n.ts` and TUI-only strings in `src/tui/i18n.ts`.
 
 ## Data source
 

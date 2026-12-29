@@ -5,9 +5,9 @@ import path from "node:path";
 import test from "node:test";
 import type { AgentTool } from "@earendil-works/pi-agent-core";
 import { compile } from "@earendil-works/pi-schema";
-import { loadIndex, type BerufenetIndex } from "../src/berufenet/index.js";
-import { listFacets } from "../src/berufenet/search.js";
-import { createTools, MAX_SECTION_CHARS } from "../src/tools.js";
+import { loadIndex, type BerufenetIndex } from "../src/core/berufenet/index.js";
+import { listFacets } from "../src/core/berufenet/search.js";
+import { createTools, MAX_SECTION_CHARS } from "../src/core/tools.js";
 
 const PFLEGE_MARKDOWN = `# Pflegefachmann/Pflegefachfrau
 

@@ -4,8 +4,8 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { loadIndex } from "../src/berufenet/index.js";
-import { parseJobMarkdown } from "../src/berufenet/parse.js";
+import { loadIndex } from "../src/core/berufenet/index.js";
+import { parseJobMarkdown } from "../src/core/berufenet/parse.js";
 import {
   getJob,
   listFacets,
@@ -14,7 +14,7 @@ import {
   searchJobs,
   toJobSummary,
   tokenize,
-} from "../src/berufenet/search.js";
+} from "../src/core/berufenet/search.js";
 
 const SAMPLE_MARKDOWN = `# IT-Manager/in
 
